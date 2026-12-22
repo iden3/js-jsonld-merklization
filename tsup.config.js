@@ -12,8 +12,13 @@ const baseExternal = [
   ...Object.keys(packageJson.peerDependencies)
 ];
 
+const entries = {
+  index: 'src/index.ts',
+  bls12381: 'src/bls12381.ts'
+};
+
 const config = {
-  entry: ['src/index.ts'],
+  entry: entries,
   platform: 'node',
   dts: false,
   splitting: false,
@@ -49,17 +54,22 @@ export default defineConfig([
       BUILD_BROWSER: true
     }
   },
-
-  {
-    ...config,
-    format: ['iife'],
-    platform: 'browser',
-    globalName: 'Iden3Merklizer',
-    external: [],
-    env: {
-      BUILD_BROWSER: true
-    },
-    minify: true,
-    outDir: getDir(packageJson.exports['.'].umd)
-  }
+  // One bundle per entry: each is an IIFE that inlines its dependencies and
+  // assigns its own global, so both can be loaded on the same page.
+  ...Object.entries({ index: 'Iden3Merklizer', bls12381: 'Iden3MerklizerBls12381' }).map(
+    ([name, globalName]) => ({
+      ...config,
+      entry: { [name]: entries[name] },
+      format: ['iife'],
+      platform: 'browser',
+      globalName,
+      external: [],
+      env: {
+        BUILD_BROWSER: true
+      },
+      minify: true,
+      clean: false,
+      outDir: getDir(packageJson.exports['.'].umd)
+    })
+  )
 ]);

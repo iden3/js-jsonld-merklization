@@ -30,6 +30,24 @@ const mz = await Merklizer.merklizeJSONLD(multigraphDoc);
 const path = await Path.fromDocument(null, multigraphDoc, 'verifiableCredential.birthday');
 ```
 
+### BLS12-381
+
+Documents are merklized over BN254 by default. To merklize over BLS12-381, pass the
+hasher from the `bls12381` entry point:
+
+```javascript
+import { Merklizer } from '@iden3/js-jsonld-merklization';
+import { BLS12381_HASHER, BLS12381 } from '@iden3/js-jsonld-merklization/bls12381';
+
+const mz = await Merklizer.merklizeJSONLD(doc, { hasher: BLS12381_HASHER });
+// verify proofs with the same curve: verifyProof(root, proof, k, v, BLS12381)
+```
+
+The hasher carries its curve, and the Merkle tree is built over it. A custom `Hasher` can
+set `curve` for the same effect; without it the tree uses BN254. The BLS12-381 Poseidon
+constants (about 1.1 MB) are only loaded by the `bls12381` entry point. `npm run build`
+followed by `npm run test:dist` checks that they stay out of the root bundles.
+
 ## Contributing
 
 Contributions to this library are welcome! If you find a bug or have a feature request, please open an issue or submit a pull request.
