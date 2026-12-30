@@ -1,4 +1,5 @@
 import { Temporal } from '@js-temporal/polyfill';
+import type { Curve } from '@iden3/js-merkletree';
 import { DocumentLoader } from '../loaders/jsonld-loader';
 
 export interface Options {
@@ -12,6 +13,11 @@ export interface Hasher {
   hash: (inp: bigint[]) => Promise<bigint>;
   hashBytes: (b: Uint8Array) => Promise<bigint>;
   prime: () => bigint;
+  /**
+   * Scalar field the merkle tree is built in. Must match the field the hasher
+   * hashes in. Defaults to BN254 when omitted.
+   */
+  readonly curve?: Curve;
 }
 
 export enum NodeType {

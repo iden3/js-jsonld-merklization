@@ -1,0 +1,28 @@
+{
+  "doc": {
+    "@context": {
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "ex": "http://example.org/",
+      "name": "ex:name",
+      "age": {
+        "@id": "ex:age",
+        "@type": "xsd:integer"
+      },
+      "born": {
+        "@id": "ex:born",
+        "@type": "xsd:dateTime"
+      },
+      "tags": "ex:tags",
+      "nested": "ex:nested",
+      "city": "ex:city"
+    },
+    "name": "Alice",
+    "age": 30,
+    "born": "1990-01-01T00:00:00Z",
+    "tags": ["a", "b"],
+    "nested": {
+      "city": "Paris"
+    }
+  },
+  "paths": ["name", "age", "born", "nested.city", "tags.1"]
+}

@@ -100,6 +100,7 @@ export class MtValue {
   };
 
   static mkValueBool = (h: Hasher, v: boolean): Promise<bigint> => {
+    //TODO: return 1 or 0 directly
     if (v) {
       return h.hash([BigInt.asIntN(64, BigInt(1))]);
     }

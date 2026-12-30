@@ -1,6 +1,6 @@
 import { Hasher, Value, Options } from './types/types';
 import jsonld from 'jsonld';
-import { Merkletree, Hash, Proof } from '@iden3/js-merkletree';
+import { BN254, Merkletree, Hash, Proof } from '@iden3/js-merkletree';
 import { RDFDataset } from './rdf-dataset';
 import { DEFAULT_HASHER } from './poseidon';
 import { addEntriesToMerkleTree, getMerkleTreeInitParam } from './merkle-tree';
@@ -21,7 +21,7 @@ export class Merklizer {
   ) {
     if (!mt) {
       const { db, writable, maxLevels } = getMerkleTreeInitParam();
-      this.mt = new Merkletree(db, writable, maxLevels);
+      this.mt = new Merkletree(db, writable, maxLevels, this.hasher.curve ?? BN254);
     }
   }
 
